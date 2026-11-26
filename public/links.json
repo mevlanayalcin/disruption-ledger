@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "disruption_verifier": {}
+  }
+}

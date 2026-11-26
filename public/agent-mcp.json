@@ -1,0 +1,8 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "disruption_verifier",
+  "front_man": "disruption_clerk",
+  "available": true,
+  "endpoint": "https://disruption-ledger.bedir-ai.workers.dev/mcp",
+  "reason": "Public read-only JSON-RPC 2.0 MCP facade available at /mcp."
+}

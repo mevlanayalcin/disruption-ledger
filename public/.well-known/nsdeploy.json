@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "disruption_verifier",
+      "front_man": "disruption_clerk",
+      "aliases": [
+        "disruption_verifier",
+        "disruption_clerk"
+      ],
+      "url": "disruption_verifier"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

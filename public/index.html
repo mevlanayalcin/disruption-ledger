@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disruption Ledger — Open Aviation Operations &amp; Evidence Peer</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <span class="brand-badge">ORIGIN B · OPEN AGENTIC PEER</span>
+        <h1>Disruption Ledger</h1>
+        <p class="subtitle">Independent airport ATC/weather bulletin registry, comparable reroute verifier, National Enforcement Body directory, and zero-PII SHA-256 evidence seal vault.</p>
+      </div>
+      <nav class="header-links" aria-label="Primary links">
+        <a href="#explorer">Bulletin Explorer</a>
+        <a href="#evidence">Evidence Seal</a>
+        <a href="#assistant">Ask Assistant</a>
+        <a id="peer-flightrights-link" href="https://flightrights-desk.bedir-ai.workers.dev/" target="_blank" rel="noopener">FlightRights Desk ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="explorer" class="card" aria-labelledby="explorer-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="explorer-heading">Airport Disruption &amp; Reroute Verifier</h2>
+          <p class="muted">Cross-check whether an airport experienced a verified third-party ATC or freezing-rain regulation on a given date, inspect comparable reroutes, and find the statutory enforcement authority.</p>
+        </div>
+        <span class="pill">Callable via Bridge &amp; MCP</span>
+      </div>
+
+      <form id="corridor-form" class="grid-form">
+        <label>
+          Origin Airport (IATA)
+          <select id="origin-select" name="origin"></select>
+        </label>
+        <label>
+          Destination Airport (IATA)
+          <select id="destination-select" name="destination"></select>
+        </label>
+        <label>
+          Flight Date
+          <input id="date-input" name="date" type="date" value="2026-11-24">
+        </label>
+        <div class="form-actions">
+          <button type="submit" id="check-corridor-btn" class="btn-primary">Verify Corridor</button>
+        </div>
+      </form>
+      <p id="corridor-error" class="field-error" hidden></p>
+
+      <div class="results-grid">
+        <article class="subcard">
+          <h3>Airport Ops Bulletin</h3>
+          <div id="bulletin-output" class="output-body"></div>
+        </article>
+        <article class="subcard">
+          <h3>Comparable Scheduled Reroutes</h3>
+          <div id="reroute-output" class="output-body"></div>
+        </article>
+        <article class="subcard">
+          <h3>National Enforcement Body (NEB)</h3>
+          <div id="neb-output" class="output-body"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="evidence" class="card" aria-labelledby="evidence-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="evidence-heading">Privacy-Preserving Evidence Seal</h2>
+          <p class="muted">Anchor a SHA-256 evidence receipt binding your flight and official ops bulletin to your booking reference. When called from FlightRights Desk, this form opens directly in this origin window so your PNR and email never leave Disruption Ledger.</p>
+        </div>
+      </div>
+
+      <form id="stamp-form" class="grid-form">
+        <label>
+          Flight Number
+          <input id="stamp-flight" name="flightNumber" type="text" value="LH1186" maxlength="8" required>
+        </label>
+        <label>
+          Booking Reference (PNR)
+          <input id="stamp-pnr" name="bookingRef" type="text" placeholder="e.g. X7K9P2" maxlength="8" required>
+        </label>
+        <label>
+          Passenger Email
+          <input id="stamp-email" name="email" type="email" placeholder="you@example.com" maxlength="120" required>
+        </label>
+        <div class="form-actions">
+          <button type="submit" id="stamp-submit-btn" class="btn-primary">Issue Evidence Seal</button>
+        </div>
+      </form>
+      <p id="stamp-error" class="field-error" hidden></p>
+      <div id="stamp-output" class="stamp-vault"></div>
+    </section>
+
+    <section id="facts" class="card facts-card" aria-labelledby="facts-heading">
+      <h2 id="facts-heading">Open Agentic Web Interoperability &amp; Limits</h2>
+      <ul class="facts-list">
+        <li id="fact-scope"><strong>What this registry verifies:</strong> Airport ATC/weather operational bulletins, comparable nonstop reroutes for EU261 Art. 7(2) thresholds, official National Enforcement Bodies (NEB/ADR), and SHA-256 timestamped evidence commitments.</li>
+        <li id="fact-limits"><strong>What this site does not do:</strong> Disruption Ledger does not calculate full multi-regime compensation payouts, does not provide legal representation, does not issue airline refunds, and does not sell replacement tickets. For full statutory compensation calculations and demand letters, visit <a id="fact-flightrights-link" href="https://flightrights-desk.bedir-ai.workers.dev/">FlightRights Desk</a>.</li>
+        <li id="fact-privacy"><strong>Privacy boundary:</strong> When another agentic website calls Disruption Ledger via its cross-origin bridge, read queries run in an isolated hidden frame and evidence stamping opens in this origin window so your PNR and email are never exposed to the calling agent.</li>
+        <li id="fact-mcp"><strong>Public interfaces:</strong> Agent manifest at <code>/agent-manifest.json</code>, portable network at <code>/disruption_verifier.network.json</code>, read-only JSON-RPC MCP at <code>/mcp</code>, and A2A card at <code>/.well-known/agent-card.json</code>.</li>
+      </ul>
+    </section>
+
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Disruption Ledger</h2>
+      <p>Verify whether an airport had clear ops or an ATC/weather ground stop on a date, compare reroute arrival deltas, look up National Enforcement Bodies, or issue an evidence seal.</p>
+      <p class="assistant-note">Your messages and this pages data go to the sites free publisher-funded AI router by default, or to the LLM provider you choose in AI model settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>Disruption Ledger · Open Agentic Web MVP Profile 0.3 Peer · Runs natively in your browser · <a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./disruption_verifier.network.json">disruption_verifier.network.json</a></p>
+  </footer>
+</body>
+</html>
